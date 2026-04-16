@@ -1,0 +1,99 @@
+1.
+#!/bin/bash
+
+echo "Enter a number:"
+read num
+
+if (( num % 2 == 0 ))
+then
+    echo "Even number"
+else
+    echo "Odd number"
+fi
+
+
+2.
+#!/bin/bash
+
+echo "Enter a year:"
+read year
+
+if (( (year % 4 == 0 && year % 100 != 0) || (year % 400 == 0) ))
+then
+    echo "Leap year"
+else
+    echo "Not a leap year"
+fi
+
+3.
+#!/bin/bash
+
+echo "Enter a number:"
+read num
+
+flag=0
+
+for (( i=2; i<=num/2; i++ ))
+do
+    if (( num % i == 0 ))
+    then
+        flag=1
+        break
+    fi
+done
+
+if (( num <= 1 ))
+then
+    echo "Not prime"
+elif (( flag == 0 ))
+then
+    echo "Prime number"
+else
+    echo "Not prime"
+fi
+
+
+4.
+#!/bin/bash
+
+echo "Enter three numbers:"
+read a b c
+
+if (( a*a + b*b == c*c ))
+then
+    echo "Follows Pythagoras theorem"
+else
+    echo "Does not follow Pythagoras theorem"
+fi
+
+5.
+#!/bin/bash
+
+echo "Enter three numbers:"
+read a b c
+
+max=$a
+min=$a
+
+if (( b > max ))
+then
+    max=$b
+fi
+
+if (( c > max ))
+then
+    max=$c
+fi
+
+if (( b < min ))
+then
+    min=$b
+fi
+
+if (( c < min ))
+then
+    min=$c
+fi
+
+echo "Maximum: $max"
+echo "Minimum: $min"
